@@ -39,3 +39,32 @@ Hypothesis-ийн эцсийн үр дүн: **10 passed, 1 xfailed**. Хамра
 - `@example` ба strict xfail-тай эцсийн run: `results/pytest-hypothesis.txt`
 - Хамралтын JSON: `results/cov-hypothesis.json`
 - Line/Branch тооцоолол: `venv/bin/python covpct.py results/cov-hypothesis.json`
+
+## Хэсэг C — LLM-ийн хоёр туслахын уралдаан
+
+Хоёр туслах хоёулаа `calc.py`-ийн docstring-ийг спецификацийн oracle болгон ашиглаж, implementation body-г уншихгүй гэсэн prompt авсан. Нэр, model ID, огноо, эхний болон coverage-д суурилсан давталтын prompt-ууд: [prompts/ai1.md](prompts/ai1.md), [prompts/ai2.md](prompts/ai2.md). Эхний саналуудын дагуу pytest suite-үүдийг `tests_ai1/`, `tests_ai2/` дотор үүсгэсэн.
+
+### Улаан тестийн ангилал
+
+| Тест | Эхний үр дүн | Аль нь спекийг зөрчсөн бэ? | Авсан арга хэмжээ |
+|---|---|---|---|
+| AI1 `test_total_score_component_outside_limits_raises[lab-41-valid3]` | ValueError хүлээсэн ч гараагүй; `lab=41`, бусад оноо хүчинтэй | **Код** — `calc.py:62` нь лабораторийн дээд хязгаарыг 50 гэж шалгажээ; docstring 40 гэж заасан | Тестийг хадгалж, зөвхөн энэ параметрийг `xfail(strict=True)` болгосон |
+| AI2 `test_total_score_rejects_each_single_invalid_field[lab-41]` | ValueError хүлээсэн ч гараагүй; `lab=41`, бусад оноо хүчинтэй | **Код** — ижил `calc.py:62` алдаа | Тестийг хадгалж, зөвхөн энэ параметрийг `xfail(strict=True)` болгосон |
+| AI2 `test_gpa_value_and_expected_points[scores2-2.5]` | `[89.99, 79.99, 69.99, 59.99]`-ийн GPA 1.5 гарсан, AI 2.5 гэж таамагласан | **AI** — спекийн дагуу B,C,D,F нь 3,2,1,0 оноо; дундаж нь 1.5 | Hallucination: зөв хүлээлт 1.5 болгон засаж, тестийг үлдээсэн |
+
+AI1-ийн бусад улаан тест байгаагүй. Хоёр багцын эхний ажиллуулалтын бүтэн traceback `results/pytest-ai1-before.txt`, `results/pytest-ai2-before.txt`-д бий. Кодын алдааг заасан хоёр `lab=41` тестийг устгаагүй; `xfail(strict=True)` нь одоогийн алдааг тэмдэглэж, алдаа засагдвал XPASS-аар run-ийг унагахаар тохируулсан.
+
+### Coverage-ийн давталт
+
+Эхний AI suite-үүдийн `term-missing` үр дүнг тухайн туслахад буцааж өгч, нэмэлт тест санал болгуулсан. AI1-ийн дутуу мөр `calc.py:42` буюу хоосон биш GPA-ийн тооцоолол байсан; AI1 нэг дүн болон олон үсгэн дүнгийн дундаж шалгах тест нэмэхийг санал болгосон. AI2-ийн анхны coverage аль хэдийн бүрэн байсан тул дутуу мөр байгаагүй; AI2 fractional зөвшөөрөгдөх оноогоор `total_score`-ийн нийлбэр ба 0–100 хязгаарыг давхар шалгах тест санал болгосон.
+
+| Suite | Line/Branch өмнө | Line/Branch дараа | Өөрчлөлт |
+|---|---:|---:|---|
+| AI1 | 97.4% / 96.7% | 100.0% / 100.0% | GPA-ийн тооцооллын мөр хамрагдсан |
+| AI2 | 100.0% / 100.0% | 100.0% / 100.0% | Coverage бүрэн байсан; fractional онооны шалгалт нэмэгдсэн |
+
+AI1 эцсийн run: **40 passed, 1 xfailed**. AI2 эцсийн run: **30 passed, 1 xfailed**. Хамралтын хэмжилтийн файлууд: `results/cov-ai1-before.json`, `results/cov-ai1-after.json`, `results/cov-ai2-before.json`, `results/cov-ai2-after.json`; `covpct.py`-ийн харьцуулалтыг README-ийн хүснэгтэд тусгав. Run бүрийн бүтэн гаралт мөн `results/pytest-ai1-before.txt`, `results/pytest-ai1-after.txt`, `results/pytest-ai2-before.txt`, `results/pytest-ai2-after.txt`-д хадгалагдсан.
+
+### Дүгнэлт
+
+Хоёр AI хоёулаа docstring дахь 0–40 хязгаарыг баримталсан үедээ `lab=41` алдааг илрүүлсэн. Энэ зорилго нь кодын одоогийн зан үйлийг хараад тодорхойлогдохгүй: спекийн хязгаар байхгүй бол 41-ийг зөвшөөрөх нь алдаа гэдгийг мэдэх боломжгүй. AI2-ийн GPA тооцооны нэг хүлээлт буруу байсан ч спецификацитай тулгаж таньж зассан. Coverage-ийн давталт AI1-ийн дутуу мөрийг нөхөж, AI2-ийн бүрэн мөр/салааны хамралтаас гадна fractional тооцоог шалгасан.
