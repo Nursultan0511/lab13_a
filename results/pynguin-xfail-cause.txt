@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/nursultan/Documents/26-27/F.CSA313/lab13_a/starter
+configfile: pyproject.toml
+plugins: cov-7.1.0, hypothesis-6.170.36, platformdirs-4.14.10
+collected 1 item
+
+tests_pynguin/test_calc.py F                                             [100%]
+
+=================================== FAILURES ===================================
+___________________________________ test_27 ____________________________________
+
+    @pytest.mark.xfail(strict=True)
+    def test_27():
+        var_28 = calc_.gpa(scores=b"Z")
+        assert var_28 == pytest.approx(4.0, abs=0.01, rel=0.01)
+        var_49 = calc_.total_score(
+            att=var_28, lab=False, quiz1=var_28, quiz2=False, exam=var_28
+        )
+        assert var_49 == pytest.approx(12.0, abs=0.01, rel=0.01)
+        var_89 = calc_.scholarship(gpa_val=var_28, credits=var_28, has_violation=False)
+        assert var_89 == 50
+        var_91 = calc_.scholarship(gpa_val=var_28, credits=var_49, has_violation=0)
+        assert var_91 == 70
+        var_92 = lambda *args, **kwargs: False
+>       calc_.total_score(
+            att="RgtC-=",
+            lab=var_28,
+            quiz1=None,
+            quiz2=var_92,
+            exam={
+                "Лаб 0-40 хооронд": 1600,
+                "Сорил 0-10 хооронд": 3,
+                "Оноо 0-100 хооронд байх ёстой: ": 3,
+            },
+        )
+
+tests_pynguin/test_calc.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+att = 'RgtC-=', lab = 4.0, quiz1 = None
+quiz2 = <function test_27.<locals>.<lambda> at 0x7f2f8c5c2160>
+exam = {'Лаб 0-40 хооронд': 1600, 'Оноо 0-100 хооронд байх ёстой: ': 3, 'Сорил 0-10 хооронд': 3}
+
+    def total_score(att, lab, quiz1, quiz2, exam):
+>       if att < 0 or att > 10:
+           ^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:60: TypeError
+============================== 1 failed in 0.16s ===============================
