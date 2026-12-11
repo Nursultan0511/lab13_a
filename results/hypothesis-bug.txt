@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/nursultan/Documents/26-27/F.CSA313/lab13_a/starter
+configfile: pyproject.toml
+plugins: cov-7.1.0, hypothesis-6.170.36, platformdirs-4.14.10
+collected 11 items
+
+tests_hypothesis/test_properties.py .......F...                          [100%]
+
+=================================== FAILURES ===================================
+______________ test_total_score_rejects_lab_below_and_above_range ______________
+
+    @given(value=st.one_of(st.integers(max_value=-1), st.integers(min_value=41)))
+>   def test_total_score_rejects_lab_below_and_above_range(value):
+                   ^^^
+
+tests_hypothesis/test_properties.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 41
+
+    @given(value=st.one_of(st.integers(max_value=-1), st.integers(min_value=41)))
+    def test_total_score_rejects_lab_below_and_above_range(value):
+        args = (0, value, 0, 0, 0)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_rejects_lab_below_and_above_range(
+E           value=41,
+E       )
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               /home/nursultan/Documents/26-27/F.CSA313/lab13_a/starter/calc.py:64
+
+tests_hypothesis/test_properties.py:66: Failed
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-11--444d514f.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_total_score_rejects_lab_below_and_above_range
+========================= 1 failed, 10 passed in 1.10s =========================
