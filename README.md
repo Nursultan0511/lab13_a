@@ -1,5 +1,12 @@
 # lab13_a
 
+## Оюутны мэдээлэл ба орчны хувилбар
+
+Нэр: Д.Нурсолтан
+Код: В232270039
+- `python3 --version`: `Python 3.13.5`
+- `pip freeze | grep -iE "pynguin|hypothesis|pytest|mutmut"`: тохирох багц олдоогүй (гаралт хоосон)
+
 ## Хэсэг A — Pynguin (хайлтад суурилсан үүсгэлт)
 
 Pynguin-ийг `PYNGUIN_DANGER_AWARE=1`, `--maximum-search-time 60` тохиргоотой ажиллуулсан. Үүсгэсэн `tests_pynguin/test_calc.py` дахь тестүүд pytest-ээр шалгахад **28 тест** цугларч, **27 passed, 1 xfailed** болов. Хамралт: **Line 39/39 = 100.0%, Branch 30/30 = 100.0%** (`covpct.py`-ийн гаралт).
